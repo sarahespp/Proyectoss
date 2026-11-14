@@ -1,5 +1,5 @@
-# CineMatch Avance 7
-# Matrices
+# CineMatch Avance 8
+# Manipulación de cadenas (Strings)
 
 # Matriz que guarda los datos de cada película:
 # nombre, género, duración en minutos y calificación.
@@ -43,7 +43,6 @@ def mostrar_bienvenida():
     print("Bienvenido a CineMatch")
     print("Encuentra una película de acuerdo con tus preferencias.")
 
-
 # Muestra los géneros disponibles y devuelve el seleccionado.
 def pedir_genero():
     print("\nSelecciona un género:")
@@ -53,7 +52,14 @@ def pedir_genero():
     print("4. Suspenso")
     print("5. Ciencia ficción")
 
-    genero = int(input("Escribe el número del género que prefieres: "))
+    genero = input("Escribe el número del género que prefieres: ").strip()
+
+    # Valida que la respuesta sea un número del 1 al 5.
+    while not genero.isdigit() or int(genero) < 1 or int(genero) > 5:
+        print("Opción no válida. Intenta nuevamente.")
+        genero = input("Escribe un número del 1 al 5: ").strip()
+
+    genero = int(genero)
 
     # Convierte el número elegido en el nombre del género.
     if genero == 1:
@@ -75,8 +81,14 @@ def pedir_duracion():
     print("2. Media (entre 1:30hr y 2:hr)")
     print("3. Larga (más 2 hr)")
 
-    duracion = int(input("Escribe el número de la duración que prefieres: "))
-    return duracion
+    duracion = input("Escribe el número de la duración que prefieres: ").strip()
+
+    # Valida que la respuesta sea un número del 1 al 3.
+    while not duracion.isdigit() or int(duracion) < 1 or int(duracion) > 3:
+        print("Opción no válida. Intenta nuevamente.")
+        duracion = input("Escribe un número del 1 al 3: ").strip()
+
+    return int(duracion)
 
 
 # Pide la calificación mínima que debe tener la película.
@@ -86,19 +98,22 @@ def pedir_calificacion():
     print("2. 7.0")
     print("3. 8.0")
 
-    calificacion = int(input("Escribe el número de la calificación mínima: "))
-    return calificacion
+    calificacion = input("Escribe el número de la calificación mínima: ").strip()
 
+    # Valida que la respuesta sea un número del 1 al 3.
+    while not calificacion.isdigit() or int(calificacion) < 1 or int(calificacion) > 3:
+        print("Opción no válida. Intenta nuevamente.")
+        calificacion = input("Escribe un número del 1 al 3: ").strip()
+
+    return int(calificacion)
 
 # Convierte la duración en minutos a horas completas.
 def calcular_horas(minutos):
     return minutos // 60
 
-
 # Obtiene los minutos que sobran después de calcular las horas.
 def calcular_minutos_restantes(minutos):
     return minutos % 60
-
 
 # Muestra el nombre, género, duración y calificación de una película.
 def mostrar_pelicula(nombre, genero, duracion, calificacion):
@@ -106,16 +121,14 @@ def mostrar_pelicula(nombre, genero, duracion, calificacion):
     minutos = calcular_minutos_restantes(duracion)
 
     print("\nPelícula recomendada:")
-    print("Nombre:", nombre)
+    print("Nombre:", nombre.title())
     print("Género:", genero)
     print("Duración:", horas, "h", minutos, "min")
     print("Calificación:", calificacion)
 
-
 # Compara el género elegido por el usuario con el de la película.
 def comparar_genero(genero_usuario, genero_pelicula):
-    return genero_usuario == genero_pelicula
-
+    return genero_usuario.strip().lower() == genero_pelicula.strip().lower()
 
 # Verifica si la duración de la película cumple con la opción elegida.
 def comparar_duracion(duracion_usuario, duracion_pelicula):
@@ -126,7 +139,6 @@ def comparar_duracion(duracion_usuario, duracion_pelicula):
     else:
         return duracion_pelicula > 120
 
-
 # Verifica si la película alcanza la calificación mínima seleccionada.
 def comparar_calificacion(calificacion_usuario, calificacion_pelicula):
     if calificacion_usuario == 1:
@@ -135,7 +147,6 @@ def comparar_calificacion(calificacion_usuario, calificacion_pelicula):
         return calificacion_pelicula >= 7.0
     else:
         return calificacion_pelicula >= 8.0
-
 
 # Busca películas que coincidan con las preferencias del usuario.
 def decidir_recomendacion(genero, duracion, calificacion, peliculas):
@@ -155,12 +166,8 @@ def decidir_recomendacion(genero, duracion, calificacion, peliculas):
 
         # Si coinciden los tres criterios, muestra la película.
         if coincide_genero and coincide_duracion and coincide_calificacion:
-            mostrar_pelicula(
-                nombre_actual,
-                genero_actual,
-                duracion_actual,
-                calificacion_actual
-            )
+            mostrar_pelicula(nombre_actual,genero_actual,duracion_actual,
+                             calificacion_actual)
             encontro_pelicula = True
 
     # Si no hubo coincidencias en los tres criterios, busca películas
@@ -191,18 +198,13 @@ def decidir_recomendacion(genero, duracion, calificacion, peliculas):
 
             # Si coincide exactamente en dos criterios, recomienda la película.
             if coincidencias == 2:
-                mostrar_pelicula(
-                    nombre_actual,
-                    genero_actual,
-                    duracion_actual,
-                    calificacion_actual
-                )
+                mostrar_pelicula(nombre_actual,genero_actual,duracion_actual,
+                                 calificacion_actual)
                 encontro_dos = True
 
         # Informa si tampoco se encontraron películas con dos coincidencias.
         if encontro_dos == False:
             print("No encontramos películas que coincidan con tus preferencias.")
-
 
 # Función principal que organiza la ejecución del programa.
 def main():
@@ -218,14 +220,10 @@ def main():
         calificacion = pedir_calificacion()
 
         # Envía las preferencias y la matriz a la función de recomendaciones.
-        decidir_recomendacion(
-            genero,
-            duracion,
-            calificacion,
-            peliculas
-        )
+        decidir_recomendacion(genero,duracion,calificacion,peliculas)
+
         # Pregunta si el usuario quiere realizar otra búsqueda.
-        busqueda = input("\n¿Quieres buscar otra película? (si/no): ")
+        busqueda = input("\n¿Quieres buscar otra película? (si/no): ").strip().lower()
 
     print("\n¡Gracias por usar CineMatch!")
 
