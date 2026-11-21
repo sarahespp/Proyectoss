@@ -1,0 +1,28 @@
+Toy Story,Animación,81,8.3
+Spider-Man: Un nuevo universo (2018),Animación,117,8.4
+El rey león,Animación,88,8.5
+Shrek,Animación,90,7.9
+Cars,Animación,117,7.2
+Cómo entrenar a tu dragón,Animación,98,8.1
+Escuela de rock,Comedia,109,7.2
+Son como niños,Comedia,102,6.0
+Mentiroso mentiroso,Comedia,87,6.9
+The Truman Show,Comedia,103,8.2
+Viernes de locos,Comedia,97,6.3
+Orgullo y prejuicio,Romance,129,7.8
+Diario de una pasión,Romance,123,7.8
+La La Land,Romance,128,8.0
+Titanic,Romance,195,7.9
+10 cosas que odio de ti,Romance,97,7.3
+Eterno resplandor de una mente sin recuerdos,Romance,108,8.3
+El silencio de los inocentes,Suspenso,118,8.6
+Sexto sentido,Suspenso,107,8.2
+Intriga (Prisoners),Suspenso,153,8.2
+Parásitos,Suspenso,132,8.5
+La isla siniestra,Suspenso,138,8.2
+Interestelar,Ciencia ficción,169,8.7
+Volver al futuro,Ciencia ficción,116,8.5
+Jurassic Park,Ciencia ficción,127,8.2
+2001: Odisea del espacio,Ciencia ficción,149,8.3
+El origen (Inception),Ciencia ficción,148,8.8
+La llegada (Arrival),Ciencia ficción,116,7.9
