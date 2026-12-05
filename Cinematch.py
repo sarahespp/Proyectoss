@@ -1,12 +1,15 @@
-# CineMatch Avance 9
-# Manejo de archivos
+"""CineMatch: recomendador de películas. Entrega final."""
 
-# Ruta del archivo que contiene las películas.
+# Biblioteca para generar selecciones aleatorias.
+import random
+
+# Ruta del archivo de películas.
 RUTA_ARCHIVO = "./peliculas.txt"
 
-# Lee el archivo y construye la matriz de películas.
+
 def cargar_peliculas():
-    archivo = open(RUTA_ARCHIVO, "r")
+    """Lee el archivo y construye la matriz de películas."""
+    archivo = open(RUTA_ARCHIVO, "rt", encoding="utf-8")
     contenido = archivo.read()
     archivo.close()
 
@@ -15,7 +18,7 @@ def cargar_peliculas():
 
     # Separa los datos de cada película y los agrega a la matriz.
     for linea in lineas:
-        if linea.strip() != "":
+        if linea.strip():
             datos = linea.strip().split(",")
             nombre = datos[0]
             genero = datos[1]
@@ -26,21 +29,22 @@ def cargar_peliculas():
 
     return peliculas
 
-peliculas = cargar_peliculas()
 
-# Guarda la matriz actualizada en el archivo de películas.
 def guardar_peliculas(peliculas):
-    archivo = open(RUTA_ARCHIVO, "w")
+    """Guarda la matriz actualizada en el archivo de películas."""
+    archivo = open(RUTA_ARCHIVO, "wt", encoding="utf-8")
 
     # Recorre la matriz y escribe cada película en una línea.
     for pelicula in peliculas:
-        linea = pelicula[0] + "," + pelicula[1] + "," + str(pelicula[2]) + "," + str(pelicula[3])
+        linea = (pelicula[0] + "," + pelicula[1] + ","
+                 + str(pelicula[2]) + "," + str(pelicula[3]))
         archivo.write(linea + "\n")
 
     archivo.close()
 
-# Permite agregar una película nueva a la biblioteca.
+
 def agregar_pelicula(peliculas):
+    """Permite agregar una película nueva a la biblioteca."""
     print("\nAgregar una nueva película")
 
     nombre = input("Nombre de la película: ").strip().capitalize()
@@ -54,7 +58,8 @@ def agregar_pelicula(peliculas):
 
     calificacion = input("Calificación (0 a 10): ").strip()
 
-    while not calificacion.replace(".", "", 1).isdigit() or float(calificacion) > 10:
+    while (not calificacion.replace(".", "", 1).isdigit()
+           or float(calificacion) > 10):
         print("Ingresa una calificación válida.")
         calificacion = input("Calificación (0 a 10): ").strip()
 
@@ -66,20 +71,26 @@ def agregar_pelicula(peliculas):
 
     print("\n¡Película agregada correctamente!")
 
-# Permite eliminar una película de la biblioteca.
+
 def eliminar_pelicula(peliculas):
+    """Permite eliminar una película de la biblioteca."""
     print("\nEliminar una película")
 
     # Muestra las películas disponibles.
     for i in range(len(peliculas)):
         print(i + 1, peliculas[i][0])
 
-    numero = input("\nEscribe el número de la película que deseas eliminar: ").strip()
+    numero = input(
+        "\nEscribe el número de la película que deseas eliminar: "
+    ).strip()
 
     # Valida que el número seleccionado exista.
-    while not numero.isdigit() or int(numero) < 1 or int(numero) > len(peliculas):
+    while (not numero.isdigit() or int(numero) < 1
+           or int(numero) > len(peliculas)):
         print("Opción no válida. Intenta nuevamente.")
-        numero = input("Escribe el número de la película que deseas eliminar: ").strip()
+        numero = input(
+            "Escribe el número de la película que deseas eliminar: "
+        ).strip()
 
     numero = int(numero)
 
@@ -89,39 +100,45 @@ def eliminar_pelicula(peliculas):
     # Actualiza el archivo con la matriz modificada.
     guardar_peliculas(peliculas)
 
-    print("\nLa película", pelicula_eliminada[0], "fue eliminada correctamente.")
+    print("\nLa película", pelicula_eliminada[0],
+          "fue eliminada correctamente.")
 
-# Muestra las opciones para administrar las películas.
+
 def administrar_peliculas(peliculas):
+    """Muestra las opciones para administrar las películas."""
     opcion = ""
 
     while opcion != "3":
         print("\n===== ADMINISTRAR PELÍCULAS =====")
-        print("1. Agregar película")
-        print("2. Eliminar película")
+        print("1. Agregar película.")
+        print("Agrega una película a nuestra biblioteca para que podamos "
+              "\ntenerla en cuenta y recomendártela en futuras búsquedas.")
+        print("2. Eliminar película.")
+        print("Elimina una película de nuestra biblioteca si no te agrada "
+              "\ny prefieres que no vuelva a aparecer entre nuestras "
+              "recomendaciones.")
         print("3. Regresar")
 
         opcion = input("\nSelecciona una opción: ").strip()
 
         if opcion == "1":
             agregar_pelicula(peliculas)
-
         elif opcion == "2":
             eliminar_pelicula(peliculas)
-
         elif opcion == "3":
             print("\nRegresando al menú principal...")
-
         else:
             print("Opción no válida. Intenta nuevamente.")
 
-# Muestra el mensaje de bienvenida al usuario.
+
 def mostrar_bienvenida():
+    """Muestra el mensaje de bienvenida al usuario."""
     print("Bienvenido a CineMatch")
     print("Encuentra una película de acuerdo con tus preferencias.")
 
-# Muestra los géneros disponibles y devuelve el seleccionado.
+
 def pedir_genero():
+    """Muestra los géneros disponibles y devuelve el seleccionado."""
     print("\nSelecciona un género:")
     print("1. Animación")
     print("2. Comedia")
@@ -150,14 +167,17 @@ def pedir_genero():
     else:
         return "Ciencia ficción"
 
-# Pide la duración preferida y devuelve la opción seleccionada.
+
 def pedir_duracion():
+    """Pide la duración preferida y devuelve la opción seleccionada."""
     print("\nSelecciona una duración:")
     print("1. Corta (menos de 1:30hr)")
     print("2. Media (entre 1:30hr y 2:hr)")
     print("3. Larga (más 2 hr)")
 
-    duracion = input("Escribe el número de la duración que prefieres: ").strip()
+    duracion = input(
+        "Escribe el número de la duración que prefieres: "
+    ).strip()
 
     # Valida que la respuesta sea un número del 1 al 3.
     while not duracion.isdigit() or int(duracion) < 1 or int(duracion) > 3:
@@ -166,32 +186,39 @@ def pedir_duracion():
 
     return int(duracion)
 
-# Pide la calificación mínima que debe tener la película.
+
 def pedir_calificacion():
+    """Pide la calificación mínima que debe tener la película."""
     print("\nSelecciona la calificación mínima:")
     print("1. 6.0")
     print("2. 7.0")
     print("3. 8.0")
 
-    calificacion = input("Escribe el número de la calificación mínima: ").strip()
+    calificacion = input(
+        "Escribe el número de la calificación mínima: "
+    ).strip()
 
     # Valida que la respuesta sea un número del 1 al 3.
-    while not calificacion.isdigit() or int(calificacion) < 1 or int(calificacion) > 3:
+    while (not calificacion.isdigit() or int(calificacion) < 1
+           or int(calificacion) > 3):
         print("Opción no válida. Intenta nuevamente.")
         calificacion = input("Escribe un número del 1 al 3: ").strip()
 
     return int(calificacion)
 
-# Convierte la duración en minutos a horas completas.
+
 def calcular_horas(minutos):
+    """Convierte la duración en minutos a horas completas."""
     return minutos // 60
 
-# Obtiene los minutos que sobran después de calcular las horas.
+
 def calcular_minutos_restantes(minutos):
+    """Obtiene los minutos que sobran después de calcular las horas."""
     return minutos % 60
 
-# Muestra el nombre, género, duración y calificación de una película.
+
 def mostrar_pelicula(nombre, genero, duracion, calificacion):
+    """Muestra el nombre, género, duración y calificación."""
     horas = calcular_horas(duracion)
     minutos = calcular_minutos_restantes(duracion)
 
@@ -201,21 +228,47 @@ def mostrar_pelicula(nombre, genero, duracion, calificacion):
     print("Duración:", horas, "h", minutos, "min")
     print("Calificación:", calificacion)
 
-# Compara el género elegido por el usuario con el de la película.
-def comparar_genero(genero_usuario, genero_pelicula):
-    return genero_usuario.strip().lower() == genero_pelicula.strip().lower()
 
-# Verifica si la duración de la película cumple con la opción elegida.
+def recomendar_aleatoria(peliculas):
+    """Recomienda una película al azar de la biblioteca."""
+    otra = "si"
+
+    while otra == "si":
+        # Selecciona una película al azar de la matriz.
+        pelicula = random.choice(peliculas)
+
+        mostrar_pelicula(pelicula[0], pelicula[1], pelicula[2],
+                         pelicula[3])
+
+        otra = input(
+            "\n¿Quieres otra recomendación al azar? (si/no): "
+        ).strip().lower()
+
+        while otra != "si" and otra != "no":
+            print("Opción no válida. Escribe si o no.")
+            otra = input(
+                "¿Quieres otra recomendación al azar? (si/no): "
+            ).strip().lower()
+
+
+def comparar_genero(genero_usuario, genero_pelicula):
+    """Compara el género elegido con el de la película."""
+    return (genero_usuario.strip().lower()
+            == genero_pelicula.strip().lower())
+
+
 def comparar_duracion(duracion_usuario, duracion_pelicula):
+    """Verifica si la duración cumple con la opción elegida."""
     if duracion_usuario == 1:
         return duracion_pelicula < 90
     elif duracion_usuario == 2:
-        return duracion_pelicula >= 90 and duracion_pelicula <= 120
+        return 90 <= duracion_pelicula <= 120
     else:
         return duracion_pelicula > 120
 
-# Verifica si la película alcanza la calificación mínima seleccionada.
+
 def comparar_calificacion(calificacion_usuario, calificacion_pelicula):
+    """Verifica si la película alcanza la calificación mínima."""
     if calificacion_usuario == 1:
         return calificacion_pelicula >= 6.0
     elif calificacion_usuario == 2:
@@ -223,8 +276,9 @@ def comparar_calificacion(calificacion_usuario, calificacion_pelicula):
     else:
         return calificacion_pelicula >= 8.0
 
-# Busca películas que coincidan con las preferencias del usuario.
+
 def decidir_recomendacion(genero, duracion, calificacion, peliculas):
+    """Busca películas que coincidan con las preferencias."""
     encontro_pelicula = False
     contador = 0
 
@@ -238,20 +292,25 @@ def decidir_recomendacion(genero, duracion, calificacion, peliculas):
         # Compara los tres criterios con las preferencias del usuario.
         coincide_genero = comparar_genero(genero, genero_actual)
         coincide_duracion = comparar_duracion(duracion, duracion_actual)
-        coincide_calificacion = comparar_calificacion(calificacion, calificacion_actual)
+        coincide_calificacion = comparar_calificacion(calificacion,
+                                                      calificacion_actual)
 
-        # Si coinciden los tres criterios, muestra máximo tres películas.
+        # Si coinciden los tres criterios, muestra máximo tres
+        # películas.
         if coincide_genero and coincide_duracion and coincide_calificacion:
             if contador < 3:
-                mostrar_pelicula(nombre_actual, genero_actual, duracion_actual,
-                                 calificacion_actual)
+                mostrar_pelicula(
+                    nombre_actual, genero_actual,
+                    duracion_actual, calificacion_actual
+                )
                 contador += 1
                 encontro_pelicula = True
 
     # Si no hubo coincidencias en los tres criterios, busca películas
     # que coincidan exactamente en dos de ellos.
-    if encontro_pelicula == False:
-        print("\nNo encontramos una película que coincida con tus 3 preferencias.")
+    if not encontro_pelicula:
+        print("\nNo encontramos una película que coincida "
+              "con tus 3 preferencias.")
         print("Estas películas coinciden con 2 de tus preferencias:")
 
         encontro_dos = False
@@ -273,27 +332,35 @@ def decidir_recomendacion(genero, duracion, calificacion, peliculas):
             if comparar_calificacion(calificacion, calificacion_actual):
                 coincidencias += 1
 
-            # Si coincide exactamente en dos criterios, muestra máximo tres.
+            # Si coincide exactamente en dos criterios, muestra máximo
+            # tres.
             if coincidencias == 2 and contador < 3:
-                mostrar_pelicula(nombre_actual, genero_actual, duracion_actual,
-                                 calificacion_actual)
+                mostrar_pelicula(
+                    nombre_actual, genero_actual,
+                    duracion_actual, calificacion_actual
+                )
                 encontro_dos = True
                 contador += 1
 
-        # Informa si tampoco se encontraron películas con dos coincidencias.
-        if encontro_dos == False:
-            print("No encontramos películas que coincidan con tus preferencias.")
+        # Informa si tampoco se encontraron películas con dos
+        # coincidencias.
+        if not encontro_dos:
+            print("No encontramos películas que coincidan "
+                  "con tus preferencias.")
 
-# Función principal que organiza la ejecución del programa.
+
 def main():
+    """Organiza la ejecución del programa."""
+    peliculas = cargar_peliculas()
     mostrar_bienvenida()
     opcion = ""
 
-    while opcion != "3":
+    while opcion != "4":
         print("\n========== CINEMATCH ==========")
         print("1. Buscar una película")
         print("2. Administrar películas")
-        print("3. Salir")
+        print("3. Recomendación de una película al azar")
+        print("4. Salir")
 
         opcion = input("\nSelecciona una opción: ").strip()
 
@@ -306,18 +373,63 @@ def main():
                 duracion = pedir_duracion()
                 calificacion = pedir_calificacion()
 
-                decidir_recomendacion(genero, duracion, calificacion, peliculas)
+                decidir_recomendacion(genero, duracion, calificacion,
+                                      peliculas)
 
-                busqueda = input("\n¿Quieres buscar otra película? (si/no): ").strip().lower()
+                busqueda = input(
+                    "\n¿Quieres buscar otra película? (si/no): "
+                ).strip().lower()
 
         elif opcion == "2":
             administrar_peliculas(peliculas)
 
         elif opcion == "3":
-            print("\n¡Gracias por usar CineMatch!")
+            recomendar_aleatoria(peliculas)
 
+        elif opcion == "4":
+            print("\n¡Gracias por usar CineMatch!")
         else:
             print("\nOpción no válida. Intenta nuevamente.")
 
+
 # Inicia el programa llamando a la función principal.
-main()
+if __name__ == "__main__":
+    main()
+
+# Nuevas funciones incorporadas (API de Python) y explicación:
+# - random.choice(seq): selecciona y devuelve un elemento al azar de una
+#   lista no vacía (usada en recomendar_aleatoria).
+# - str.capitalize() / str.title(): dan formato de mayúscula inicial a los
+#   nombres de las películas al agregarlas y mostrarlas.
+# - str.isdigit() / str.replace(old, new, count): validan que las entradas
+#   numéricas (duración y calificación decimal) sean válidas antes de
+#   convertirlas a int o float.
+# - list.pop(index): elimina y devuelve el elemento en la posición indicada
+#   de la matriz al borrar una película.
+#
+# Referencias (APA)
+#
+# 1. Referencias del API de Python
+# - Python Software Foundation. (s. f.). random — Generate pseudo-random
+#   numbers.
+#   https://docs.python.org/3/library/random.html
+# - Python Software Foundation. (s. f.). Built-in Functions.
+#   https://docs.python.org/3/library/functions.html
+# - Python Software Foundation. (s. f.). Built-in Types.
+#   https://docs.python.org/3/library/stdtypes.html
+#
+# 2. Fuentes de información de las películas
+# - What2C. (s. f.). Best animation movies.
+#   https://what2c.tv/best/animation-movies
+# - What2C. (s. f.). Best comedy movies.
+#   https://what2c.tv/best/comedy-movies
+# - IMDb. (s. f.). Romance movies.
+#   https://www.imdb.com/list/ls072723203/?sort=user_rating%2Cdesc
+# - IMDb. (s. f.). Top thriller movies.
+#   https://www.imdb.com/search/title/?genres=thriller&groups=top_250
+# - IMDb. (s. f.). Science fiction movies.
+#   https://www.imdb.com/search/title/?genres=sci-fi
+# - IMDb. (s. f.). School of Rock.
+#   https://www.imdb.com/title/tt0332379/
+# - Disney. (s. f.). Toy Story.
+#   https://movies.disney.com/toy-story
